@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard - AI Scam Protection</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="app-header">
+            <a href="#" class="logo">
+                <div class="logo-icon">🛡</div>
+                <div>
+                    <span>FraudGuard</span>
+                    <div class="tagline">AI-Powered Scam Protection</div>
+                </div>
+            </a>
+            <div style="display: flex; gap: 16px; align-items: center;">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+                <button id="login-btn" class="btn btn-primary btn-sm" style="display: none;">🔐 Sign In</button>
+                <div id="user-profile" style="display: none; position: relative;">
+                    <button id="profile-btn" class="btn btn-outline btn-sm" style="border-radius: 50%; width: 40px; height: 40px; padding: 0;">👤</button>
+                    <div id="profile-dropdown" class="dropdown-menu" style="display: none; position: absolute; top: 100%; right: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; min-width: 200px; z-index: 100;">
+                        <div style="padding: 8px 12px; font-weight: 600;" id="dropdown-name"></div>
+                        <div style="padding: 8px 12px; font-size: 12px; color: var(--text-muted);" id="dropdown-email"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="home">🏠 Home</button>
+            <button class="nav-tab" data-tab="phone-check">📞 Call Check</button>
+            <button class="nav-tab" data-tab="sms-scan">📨 SMS Scanner</button>
+            <button class="nav-tab" data-tab="url-scan">🔗 Link Scanner</button>
+            <button class="nav-tab" data-tab="upi-check">💳 UPI Check</button>
+            <button class="nav-tab" data-tab="report">🚨 Report Fraud</button>
+            <button class="nav-tab" data-tab="awareness">📖 Awareness</button>
+            <button class="nav-tab" data-tab="analytics">📊 Analytics</button>
+        </div>
+
+        <!-- HOME TAB -->
+        <div id="home" class="tab-content active" style="text-align: center; padding: 60px 20px;">
+            <div style="font-size: 64px; margin-bottom: 20px;">🛡️</div>
+            <h1 style="font-size: 36px; margin-bottom: 10px;">Welcome to FraudGuard</h1>
+            <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 40px;">Protect yourself from scams with AI-powered fraud detection</p>
+            <div class="helpline-banner" style="max-width: 600px; margin: 60px auto;">
+                <div>
+                    <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">🚨 National Cyber Crime Helpline</div>
+                    <div style="font-size: 28px; font-weight: 800; color: var(--secondary);">1930</div>
+                </div>
+                <div style="font-size: 13px; color: var(--text-muted); text-align: right;">
+                    📱 Call toll-free 24x7<br>
+                    🌐 cybercrime.gov.in
+                </div>
+            </div>
+        </div>
+
+        <!-- PHONE CHECK TAB -->
+        <div id="phone-check" class="tab-content">
+            <div class="card">
+                <div class="card-title">📞 Phone Number Risk Check</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Enter a 10-digit Indian phone number to check if it's associated with scams</p>
+                <input type="tel" id="phone-input" class="form-input" placeholder="Enter 10-digit phone number" maxlength="10">
+                <button id="analyze-phone-btn" class="btn btn-primary">🔍 Check Number</button>
+                <div id="phone-alert" class="alert"></div>
+                <div id="phone-result"></div>
+            </div>
+        </div>
+
+        <!-- SMS SCAN TAB -->
+        <div id="sms-scan" class="tab-content">
+            <div class="card">
+                <div class="card-title">📨 SMS Fraud Scanner</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Paste a suspicious SMS to detect phishing and fraud patterns</p>
+                <textarea id="sms-input" class="form-input" placeholder="Paste the suspicious SMS message here..." rows="4"></textarea>
+                <button id="analyze-sms-btn" class="btn btn-primary">📨 Scan SMS</button>
+                <div id="sms-alert" class="alert"></div>
+                <div id="sms-result"></div>
+            </div>
+        </div>
+
+        <!-- URL SCAN TAB -->
+        <div id="url-scan" class="tab-content">
+            <div class="card">
+                <div class="card-title">🔗 Link Safety Scanner</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Check a URL for phishing and malicious domains</p>
+                <input type="text" id="url-input" class="form-input" placeholder="Enter URL (e.g., https://example.com)">
+                <button id="scan-url-btn" class="btn btn-primary">🔗 Scan Link</button>
+                <div id="url-alert" class="alert"></div>
+                <div id="url-result"></div>
+            </div>
+        </div>
+
+        <!-- UPI CHECK TAB -->
+        <div id="upi-check" class="tab-content">
+            <div class="card">
+                <div class="card-title">💳 UPI ID Safety Check</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Verify a UPI ID before making payment</p>
+                <input type="text" id="upi-input" class="form-input" placeholder="Enter UPI ID (e.g., username@paytm)">
+                <button id="check-upi-btn" class="btn btn-primary">💳 Check UPI</button>
+                <div id="upi-alert" class="alert"></div>
+                <div id="upi-result"></div>
+            </div>
+        </div>
+
+        <!-- REPORT TAB -->
+        <div id="report" class="tab-content">
+            <div class="card">
+                <div class="card-title">🚨 Report Fraud</div>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">Help the community by reporting scams</p>
+                <input type="tel" id="report-phone" class="form-input" placeholder="Fraudster phone number" maxlength="10">
+                <select id="report-phone-type" class="form-input">
+                    <option>Lottery Scam</option>
+                    <option>Loan Scam</option>
+                    <option>Bank Impersonation</option>
+                    <option>Other</option>
+                </select>
+                <textarea id="report-phone-desc" class="form-input" placeholder="Description..." rows="3"></textarea>
+                <input type="text" id="report-name" class="form-input" placeholder="Your name (optional)">
+                <button id="report-phone-btn" class="btn btn-danger">📞 Report Phone</button>
+                <div id="report-alert" class="alert"></div>
+            </div>
+        </div>
+
+        <!-- AWARENESS TAB -->
+        <div id="awareness" class="tab-content">
+            <div class="card">
+                <div class="card-title">📖 Scam Awareness & Safety Tips</div>
+                <div id="tips-container"></div>
+            </div>
+        </div>
+
+        <!-- ANALYTICS TAB -->
+        <div id="analytics" class="tab-content">
+            <div class="card">
+                <div class="card-title">📊 System Analytics & Community Impact</div>
+                <div id="analytics-stats" class="stats-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
